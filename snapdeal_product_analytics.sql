@@ -1,4 +1,3 @@
- 1. TABLES
 
 CREATE TABLE customers (
     customer_id INT PRIMARY KEY,
@@ -38,11 +37,6 @@ CREATE TABLE shipments (
     courier VARCHAR(50),
     delivery_status VARCHAR(50)
 );
-
--- ================================
--- 2. DATA INSERTION
--- ================================
-
 INSERT INTO customers VALUES
 (1,'Amit','Delhi'),
 (2,'Neha','Mumbai'),
@@ -72,12 +66,6 @@ INSERT INTO shipments VALUES
 (1,101,'Delhivery','Delivered'),
 (2,102,'EcomExpress','RTO'),
 (3,103,'Delhivery','In Transit');
-
--- ================================
--- 3. PRODUCT ANALYTICS QUERIES
--- ================================
-
--- A. Full Order Journey
 SELECT 
 o.order_id, 
 c.name AS customer,
@@ -91,16 +79,12 @@ JOIN order_items oi ON o.order_id = oi.order_id
 JOIN products p ON oi.product_id = p.product_id
 JOIN sellers s ON p.seller_id = s.seller_id
 JOIN shipments sh ON o.order_id = sh.order_id;
-
--- B. RTO Analysis by Courier
 SELECT 
 courier, 
 COUNT(*) AS rto_count
 FROM shipments
 WHERE delivery_status = 'RTO'
 GROUP BY courier;
-
--- C. Seller Performance
 SELECT 
 s.seller_name, 
 COUNT(*) AS total_orders
@@ -108,3 +92,4 @@ FROM sellers s
 JOIN products p ON s.seller_id = p.seller_id
 JOIN order_items oi ON p.product_id = oi.product_id
 GROUP BY s.seller_name;
+
